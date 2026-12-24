@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bobin — Legal</title>
+  <style>
+    :root {
+      --bg: #0e0c0b;
+      --surface: #181513;
+      --surface-light: #211d1a;
+      --border: #2e2824;
+      --primary: #ff6b4a;
+      --text: #faf6f0;
+      --muted: #a8a096;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      line-height: 1.65;
+      padding: 24px 16px 64px;
+    }
+    .container { max-width: 780px; margin: 0 auto; }
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 20px;
+      color: var(--text);
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: #ff4d2e;
+      color: #070508;
+      font-weight: 900;
+      font-size: 18px;
+    }
+    .lang-bar { display: flex; flex-wrap: wrap; gap: 6px; }
+    .lang-btn {
+      background: var(--surface);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .lang-btn.active {
+      background: var(--primary);
+      color: var(--bg);
+      border-color: var(--primary);
+    }
+    .doc-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 6px;
+      margin-bottom: 18px;
+    }
+    .doc-tab {
+      background: transparent;
+      color: var(--muted);
+      border: none;
+      border-radius: 10px;
+      padding: 11px 14px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .doc-tab.active {
+      background: var(--primary);
+      color: var(--bg);
+    }
+    .hero {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 24px;
+      margin-bottom: 16px;
+    }
+    .hero h1 { font-size: 26px; font-weight: 800; margin-bottom: 6px; }
+    .updated { color: var(--primary); font-size: 13px; font-weight: 700; margin-bottom: 10px; }
+    .intro { color: var(--muted); font-size: 15px; }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px 20px;
+      margin-bottom: 12px;
+    }
+    .card h2 { font-size: 15.5px; font-weight: 700; margin-bottom: 6px; }
+    .card p { color: var(--muted); font-size: 14.5px; }
+    .contact {
+      background: var(--surface-light);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+      margin-top: 18px;
+    }
+    .contact h2 { font-size: 15.5px; font-weight: 700; margin-bottom: 6px; }
+    .contact p { color: var(--muted); font-size: 14.5px; }
+    .contact a { color: var(--primary); font-weight: 700; text-decoration: none; }
+    footer {
+      margin-top: 28px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 13px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand"><span class="badge">B</span> Bobin</div>
+      <div class="lang-bar">
+        <button class="lang-btn active" data-lang="en" onclick="setLang('en')">EN</button>
+        <button class="lang-btn" data-lang="tr" onclick="setLang('tr')">TR</button>
+        <button class="lang-btn" data-lang="de" onclick="setLang('de')">DE</button>
+        <button class="lang-btn" data-lang="fr" onclick="setLang('fr')">FR</button>
+        <button class="lang-btn" data-lang="pt" onclick="setLang('pt')">PT</button>
+        <button class="lang-btn" data-lang="es" onclick="setLang('es')">ES</button>
+      </div>
+    </header>
+
+    <div class="doc-tabs">
+      <button class="doc-tab active" id="tab-privacy" onclick="setDoc('privacy')">Privacy Policy</button>
+      <button class="doc-tab" id="tab-terms" onclick="setDoc('terms')">Terms of Service</button>
+    </div>
+
+    <main id="content"></main>
+
+    <footer id="footer">Bobin · Legal</footer>
+  </div>
+
+  <script>
+    const EMAIL = "berkkendirlioglu@protonmail.com";
+
+    const DATA = {
+      en: {
+        privacyTab: "Privacy Policy",
+        termsTab: "Terms of Service",
+        updatedLabel: "Last updated",
+        updatedDate: "December 24, 2026",
+        privacy: {
+          title: "Privacy Policy",
+          intro: "Bobin puts your privacy first. This policy explains how your information is handled and protected when you use the Bobin mobile app.",
+          sections: [
+            ["1. Data Stored on Your Device", "Your watchlist, watched history, display name, language preference, selected streaming platforms, and custom lists are stored solely on your device (AsyncStorage). Bobin does not upload or sell this data on its own servers."],
+            ["2. Third-Party Services", "Movie, TV, and anime details and posters are fetched live from the TMDB API, streaming availability is powered by JustWatch data, and official trailers play via the embedded YouTube player. Each third-party service is governed by its own privacy policy."],
+            ["3. In-App Purchases", "Bobin Pro subscriptions and lifetime purchases are processed by Google Play Store / Apple App Store and validated through RevenueCat. Bobin never sees or stores your payment card details."],
+            ["4. Deleting Your Data", "You can permanently delete all locally stored Bobin data at any time using the “Reset All Data” option inside Settings."],
+            ["5. Children’s Privacy", "Bobin does not require an account and does not knowingly collect personal information from children under 13."]
+          ],
+          contactTitle: "Contact",
+          contactDesc: "For privacy questions, reach out to us at"
+        },
+        terms: {
+          title: "Terms of Service",
+          intro: "By downloading or using Bobin, you agree to the terms outlined below.",
+          sections: [
+            ["1. Purpose of the Service", "Bobin is a movie, TV series, and anime discovery and watchlist app. It does not host, stream, or distribute copyrighted movies or episodes."],
+            ["2. Content & Attribution", "Metadata, ratings, and posters are provided via the TMDB API (not endorsed or certified by TMDB). Watch provider availability comes from JustWatch data, and trailers are played via YouTube."],
+            ["3. Bobin Pro Subscriptions", "Monthly and yearly Bobin Pro plans renew automatically unless canceled at least 24 hours before the end of the current billing period. You can manage or cancel anytime in your Google Play or App Store subscription settings."],
+            ["4. Billing & Refunds", "All charges, free trial conversions, and refund requests are handled under the policies of the respective store (Google Play Store / Apple App Store)."],
+            ["5. Updates", "We may update app features, free-tier limits, or these terms from time to time. The latest version will always be available inside the app and on this page."]
+          ],
+          contactTitle: "Support",
+          contactDesc: "For questions or requests, contact us at"
+        }
+      },
+      tr: {
+        privacyTab: "Gizlilik Politikası",
+        termsTab: "Kullanım Koşulları",
+        updatedLabel: "Son güncelleme",
+        updatedDate: "24 Aralık 2026",
+        privacy: {
+          title: "Gizlilik Politikası",
+          intro: "Bobin gizliliğinizi önceliklendirir. Bu politika, Bobin uygulamasını kullandığınızda verilerinizin nasıl işlendiğini ve korunduğunu özetler.",
+          sections: [
+            ["1. Cihazda Saklanan Veriler", "İzleme listeniz, izledikleriniz, adınız, uygulama diliniz, seçtiğiniz yayın platformları ve özel listeleriniz yalnızca cihazınızda (AsyncStorage) saklanır. Bobin bu verileri kendi sunucularına göndermez veya satmaz."],
+            ["2. Üçüncü Taraf Hizmetler", "Film, dizi, anime bilgileri ve posterler TMDB API üzerinden; yayın platformu eşleşmeleri JustWatch kaynaklı verilerle; resmi fragmanlar ise YouTube gömülü oynatıcısı üzerinden anlık olarak yüklenir. Bu hizmetlerin kendi gizlilik politikaları geçerlidir."],
+            ["3. Uygulama İçi Satın Alımlar", "Bobin Pro abonelikleri ve tek seferlik satın alımlar Google Play Store / Apple App Store altyapısıyla ve RevenueCat üzerinden doğrulanır. Ödeme ve kart bilgileriniz Bobin tarafından görülmez veya saklanmaz."],
+            ["4. Veri Silme ve Kontrol", "Ayarlar sayfasındaki “Tüm Verileri Sıfırla” seçeneğiyle cihazınızda kayıtlı tüm Bobin verilerini dilediğiniz zaman kalıcı olarak silebilirsiniz."],
+            ["5. Çocukların Gizliliği", "Bobin, kişisel hesap oluşturma gerektirmez ve 13 yaş altı çocuklardan bilerek kişisel veri toplamaz."]
+          ],
+          contactTitle: "İletişim",
+          contactDesc: "Gizlilikle ilgili sorularınız için:"
+        },
+        terms: {
+          title: "Kullanım Koşulları",
+          intro: "Bobin uygulamasını indirerek veya kullanarak aşağıdaki koşulları kabul etmiş sayılırsınız.",
+          sections: [
+            ["1. Hizmetin Amacı", "Bobin, film, dizi ve anime keşfetmenizi kolaylaştıran bir öneri ve liste uygulamasıdır. Uygulama telifli film, dizi veya bölüm yayını barındırmaz."],
+            ["2. İçerik ve Atıflar", "Posterler, açıklamalar ve puanlar TMDB API aracılığıyla sunulur (TMDB tarafından onaylanmamış veya sertifikalandırılmamıştır). Yayın platformu bilgileri JustWatch kaynaklıdır; fragmanlar YouTube üzerinden oynatılır."],
+            ["3. Bobin Pro Abonelikleri", "Aylık ve yıllık Bobin Pro planları, dönem bitiminden en az 24 saat önce iptal edilmediği sürece otomatik olarak yenilenir. Aboneliğinizi Google Play veya App Store ayarlarından yönetebilir ve iptal edebilirsiniz."],
+            ["4. Ödeme ve İadeler", "Tüm faturalandırma, ücretsiz deneme dönüşümleri ve iade talepleri ilgili mağazanın (Google Play Store / Apple App Store) kurallarına tabidir."],
+            ["5. Değişiklikler", "Özelliklerde, ücretsiz kullanım limitlerinde veya bu koşullarda gerektiğinde güncelleme yapılabilir. Güncel metin her zaman uygulama içinde ve bu sayfada yayınlanır."]
+          ],
+          contactTitle: "Destek",
+          contactDesc: "Sorularınız veya talepleriniz için:"
+        }
+      },
+      de: {
+        privacyTab: "Datenschutz",
+        termsTab: "Nutzungsbedingungen",
+        updatedLabel: "Zuletzt aktualisiert",
+        updatedDate: "24. Dezember 2026",
+        privacy: {
+          title: "Datenschutzrichtlinie",
+          intro: "Bei Bobin steht deine Privatsphäre an erster Stelle. Diese Richtlinie erklärt, wie deine Daten bei der Nutzung der App verarbeitet werden.",
+          sections: [
+            ["1. Lokal gespeicherte Daten", "Deine Merkliste, gesehene Titel, dein Name, die App-Sprache, ausgewählte Streaming-Plattformen und eigene Listen werden ausschließlich lokal auf deinem Gerät (AsyncStorage) gespeichert."],
+            ["2. Dienste von Drittanbietern", "Film-, Serien- und Anime-Daten sowie Poster werden live über die TMDB API geladen, Streaming-Verfügbarkeiten stammen von JustWatch und offizielle Trailer laufen über den eingebetteten YouTube-Player."],
+            ["3. In-App-Käufe", "Bobin Pro Abonnements und der Lifetime-Kauf werden über Google Play Store / Apple App Store abgewickelt und über RevenueCat geprüft. Bobin hat keinen Zugriff auf deine Zahlungsdaten."],
+            ["4. Datenlöschung", "Du kannst alle lokal gespeicherten Bobin-Daten jederzeit über die Option „Alle Daten zurücksetzen“ in den Einstellungen dauerhaft löschen."],
+            ["5. Datenschutz von Kindern", "Bobin erfordert kein Benutzerkonto und erfasst wissentlich keine personenbezogenen Daten von Kindern unter 13 Jahren."]
+          ],
+          contactTitle: "Kontakt",
+          contactDesc: "Bei Fragen zum Datenschutz:"
+        },
+        terms: {
+          title: "Nutzungsbedingungen",
+          intro: "Durch das Herunterladen oder Nutzen von Bobin stimmst du den folgenden Bedingungen zu.",
+          sections: [
+            ["1. Zweck der App", "Bobin ist eine Empfehlungs- und Listen-App für Filme, Serien und Anime. Die App hostet oder streamt keine urheberrechtlich geschützten Inhalte."],
+            ["2. Inhalte & Quellenangaben", "Metadaten, Bewertungen und Poster stammen von der TMDB API (nicht von TMDB unterstützt oder zertifiziert). Anbieterdaten stammen von JustWatch; Trailer werden über YouTube abgespielt."],
+            ["3. Bobin Pro Abonnements", "Monats- und Jahresabos verlängern sich automatisch, sofern sie nicht mindestens 24 Stunden vor Ablauf gekündigt werden."],
+            ["4. Abrechnung & Rückerstattungen", "Alle Zahlungen, Testzeiträume und Rückerstattungsanfragen unterliegen den Bedingungen von Google Play Store bzw. Apple App Store."],
+            ["5. Änderungen", "Funktionen, kostenlose Limits oder diese Bedingungen können bei Bedarf angepasst werden."]
+          ],
+          contactTitle: "Support",
+          contactDesc: "Bei Fragen:"
+        }
+      },
+      fr: {
+        privacyTab: "Confidentialité",
+        termsTab: "Conditions",
+        updatedLabel: "Dernière mise à jour",
+        updatedDate: "24 décembre 2026",
+        privacy: {
+          title: "Politique de confidentialité",
+          intro: "Bobin accorde la priorité à votre vie privée. Cette politique explique comment vos données sont traitées lorsque vous utilisez l’application.",
+          sections: [
+            ["1. Données stockées localement", "Votre liste à voir, vos titres vus, votre prénom, la langue, vos plateformes sélectionnées et vos listes personnalisées sont enregistrés uniquement sur votre appareil (AsyncStorage)."],
+            ["2. Services tiers", "Les fiches et affiches proviennent de l’API TMDB, la disponibilité des plateformes de JustWatch et les bandes-annonces officielles du lecteur intégré YouTube."],
+            ["3. Achats intégrés", "Les abonnements et l’achat à vie Bobin Pro sont gérés par Google Play Store / Apple App Store et validés via RevenueCat. Bobin ne conserve jamais vos coordonnées bancaires."],
+            ["4. Suppression des données", "Vous pouvez effacer définitivement toutes vos données locales via l’option « Réinitialiser toutes les données » dans les Paramètres."],
+            ["5. Protection des mineurs", "Bobin ne nécessite pas de compte et ne collecte pas sciemment de données personnelles auprès des enfants de moins de 13 ans."]
+          ],
+          contactTitle: "Contact",
+          contactDesc: "Pour toute question :"
+        },
+        terms: {
+          title: "Conditions d’utilisation",
+          intro: "En téléchargeant ou en utilisant Bobin, vous acceptez les conditions ci-dessous.",
+          sections: [
+            ["1. Objet du service", "Bobin est une application de découverte et de gestion de listes pour films, séries et animes. Elle n’héberge ni ne diffuse de contenus protégés."],
+            ["2. Contenus et attributions", "Les métadonnées, notes et affiches sont fournies via l’API TMDB (non approuvée ni certifiée par TMDB). Les plateformes proviennent de JustWatch et les bandes-annonces de YouTube."],
+            ["3. Abonnements Bobin Pro", "Les formules mensuelles et annuelles se renouvellent automatiquement sauf résiliation au moins 24 heures avant la fin de la période en cours."],
+            ["4. Facturation et remboursements", "Tous les paiements, essais gratuits et demandes de remboursement sont soumis aux règles du Google Play Store ou de l’Apple App Store."],
+            ["5. Modifications", "Les fonctionnalités, limites gratuites ou présentes conditions peuvent être mises à jour."]
+          ],
+          contactTitle: "Assistance",
+          contactDesc: "Pour toute question :"
+        }
+      },
+      pt: {
+        privacyTab: "Privacidade",
+        termsTab: "Termos de Uso",
+        updatedLabel: "Última atualização",
+        updatedDate: "24 de dezembro de 2026",
+        privacy: {
+          title: "Política de Privacidade",
+          intro: "O Bobin prioriza a sua privacidade. Esta política explica como suas informações são tratadas e protegidas ao usar o aplicativo.",
+          sections: [
+            ["1. Dados armazenados no dispositivo", "Sua lista para assistir, histórico de assistidos, nome, idioma, plataformas selecionadas e listas personalizadas ficam salvos apenas no seu dispositivo (AsyncStorage)."],
+            ["2. Serviços de terceiros", "Informações e pôsteres são obtidos via API TMDB, a disponibilidade de streaming vem da JustWatch e os trailers oficiais são reproduzidos pelo player do YouTube."],
+            ["3. Compras no aplicativo", "Assinaturas e a compra vitalícia do Bobin Pro são processadas pela Google Play Store / Apple App Store e validadas pelo RevenueCat. O Bobin não acessa seus dados de pagamento."],
+            ["4. Exclusão de dados", "Você pode apagar permanentemente todos os dados locais pela opção “Redefinir todos os dados” em Configurações."],
+            ["5. Privacidade de crianças", "O Bobin não exige cadastro e não coleta intencionalmente dados pessoais de menores de 13 anos."]
+          ],
+          contactTitle: "Contato",
+          contactDesc: "Para dúvidas:"
+        },
+        terms: {
+          title: "Termos de Uso",
+          intro: "Ao baixar ou usar o Bobin, você concorda com os termos descritos abaixo.",
+          sections: [
+            ["1. Finalidade do serviço", "O Bobin é um aplicativo de descoberta e listas de filmes, séries e animes. Ele não hospeda nem transmite obras protegidas."],
+            ["2. Conteúdo e atribuições", "Metadados, notas e pôsteres são fornecidos pela API TMDB (sem endosso ou certificação do TMDB). Informações de streaming vêm da JustWatch e trailers são exibidos via YouTube."],
+            ["3. Assinaturas Bobin Pro", "Os planos mensal e anual são renovados automaticamente, salvo cancelamento com pelo menos 24 horas de antecedência."],
+            ["4. Cobranças e reembolsos", "Todas as cobranças, testes gratuitos e reembolsos seguem as políticas da Google Play Store ou da Apple App Store."],
+            ["5. Atualizações", "Recursos, limites gratuitos ou estes termos podem ser atualizados."]
+          ],
+          contactTitle: "Suporte",
+          contactDesc: "Para dúvidas:"
+        }
+      },
+      es: {
+        privacyTab: "Privacidad",
+        termsTab: "Términos de Uso",
+        updatedLabel: "Última actualización",
+        updatedDate: "24 de diciembre de 2026",
+        privacy: {
+          title: "Política de Privacidad",
+          intro: "Bobin prioriza tu privacidad. Esta política explica cómo se gestiona y protege tu información al usar la aplicación.",
+          sections: [
+            ["1. Datos guardados en tu dispositivo", "Tu lista de pendientes, historial de vistos, nombre, idioma, plataformas seleccionadas y listas personalizadas se almacenan únicamente en tu dispositivo (AsyncStorage)."],
+            ["2. Servicios de terceros", "La información y los pósteres provienen de la API de TMDB, la disponibilidad de plataformas de JustWatch y los tráilers oficiales de YouTube."],
+            ["3. Compras dentro de la app", "Las suscripciones y la compra de por vida de Bobin Pro se procesan en Google Play Store / Apple App Store y se validan con RevenueCat. Bobin nunca ve ni almacena los datos de tu tarjeta."],
+            ["4. Eliminación de datos", "Puedes eliminar permanentemente todos tus datos locales desde la opción “Restablecer todos los datos” en Ajustes."],
+            ["5. Privacidad infantil", "Bobin no requiere crear cuenta y no recopila deliberadamente datos personales de menores de 13 años."]
+          ],
+          contactTitle: "Contacto",
+          contactDesc: "Para dudas:"
+        },
+        terms: {
+          title: "Términos de Uso",
+          intro: "Al descargar o usar Bobin, aceptas los términos detallados a continuación.",
+          sections: [
+            ["1. Propósito del servicio", "Bobin es una app de descubrimiento y listas para películas, series y anime. No aloja ni transmite contenido protegido."],
+            ["2. Contenido y atribuciones", "Los metadatos, puntuaciones y pósteres provienen de la API de TMDB (sin respaldo ni certificación de TMDB). Los datos de plataformas proceden de JustWatch y los tráilers de YouTube."],
+            ["3. Suscripciones Bobin Pro", "Los planes mensual y anual se renuevan automáticamente a menos que se cancelen al menos 24 horas antes del final del periodo vigente."],
+            ["4. Facturación y reembolsos", "Todos los cobros, pruebas gratuitas y reembolsos se rigen por las políticas de Google Play Store o Apple App Store."],
+            ["5. Cambios", "Podemos actualizar funciones, límites gratuitos o estos términos cuando sea necesario."]
+          ],
+          contactTitle: "Soporte",
+          contactDesc: "Para consultas:"
+        }
+      }
+    };
+
+    let currentLang = "en";
+    let currentDoc = window.location.hash === "#terms" ? "terms" : "privacy";
+
+    function render() {
+      const langData = DATA[currentLang] || DATA.en;
+      const doc = langData[currentDoc];
+      document.documentElement.lang = currentLang;
+
+      document.getElementById("tab-privacy").textContent = langData.privacyTab;
+      document.getElementById("tab-terms").textContent = langData.termsTab;
+      document.getElementById("tab-privacy").classList.toggle("active", currentDoc === "privacy");
+      document.getElementById("tab-terms").classList.toggle("active", currentDoc === "terms");
+
+      document.querySelectorAll(".lang-btn").forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.lang === currentLang);
+      });
+
+      const sectionsHtml = doc.sections
+        .map(([title, body]) => `<div class="card"><h2>${title}</h2><p>${body}</p></div>`)
+        .join("");
+
+      document.getElementById("content").innerHTML = `
+        <div class="hero">
+          <h1>${doc.title}</h1>
+          <div class="updated">${langData.updatedLabel}: ${langData.updatedDate}</div>
+          <p class="intro">${doc.intro}</p>
+        </div>
+        ${sectionsHtml}
+        <div class="contact">
+          <h2>${doc.contactTitle}</h2>
+          <p>${doc.contactDesc} <a href="mailto:${EMAIL}">${EMAIL}</a></p>
+        </div>
+      `;
+      document.title = `Bobin — ${doc.title}`;
+    }
+
+    function setLang(code) {
+      currentLang = code;
+      render();
+    }
+
+    function setDoc(doc) {
+      currentDoc = doc;
+      history.replaceState(null, "", "#" + doc);
+      render();
+    }
+
+    window.addEventListener("hashchange", () => {
+      currentDoc = window.location.hash === "#terms" ? "terms" : "privacy";
+      render();
+    });
+
+    render();
+  </script>
+</body>
+</html>
